@@ -1,0 +1,24 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    user: "995:978"
+    ports:
+      - "127.0.0.1:11435:11434"
+    environment:
+      HOME: /usr/share/ollama
+      OLLAMA_MODELS: /usr/share/ollama/.ollama/models
+    volumes:
+      - /usr/share/ollama/.ollama:/usr/share/ollama/.ollama
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - ollama-net
+
+networks:
+  ollama-net:
+    external: true
